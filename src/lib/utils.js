@@ -102,5 +102,5 @@ export const SEED_APPLICATIONS = [
 
 export const REQUIRED_DOCS = [
   { key: "pan", label: "PAN Card" }, { key: "id", label: "Aadhaar Proof" }, { key: "address", label: "Address Proof" },
-  { key: "salary", label: "Salary Slips" }, { key: "bank", label: "Bank Statement" }, { key: "itr", label: "ITR" },
+  { key: "salary", label: "Salary Slips or last 3 years ITR and Audit report" }, { key: "bank", label: "Bank Statement" }, { key: "itr", label: "ITR" },
 ];

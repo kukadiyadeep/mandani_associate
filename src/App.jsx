@@ -122,7 +122,7 @@ const REQUIRED_DOCS = [
   { key: "pan", label: "PAN Card" },
   { key: "id", label: "Aadhaar / ID Proof" },
   { key: "address", label: "Address Proof" },
-  { key: "salary", label: "Salary Slips" },
+  { key: "salary", label: "Salary Slips or last 3 years ITR and Audit report" },
   { key: "bank", label: "Bank Statement" },
   { key: "itr", label: "ITR" },
 ];
