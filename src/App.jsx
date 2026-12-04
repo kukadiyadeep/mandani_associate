@@ -304,21 +304,31 @@ function AutoPlayVideo({ src, type = "video/mp4", className, style }) {
     video.defaultMuted = true;
 
     const playVideo = () => {
-      video.play().catch(() => {});
+      if (video.paused || video.ended) {
+        const promise = video.play();
+        if (promise !== undefined) {
+          promise.catch(() => {});
+        }
+      }
     };
 
     playVideo();
 
-    const handleTouch = () => {
-      if (video.paused) {
-        playVideo();
-      }
+    const handleEnded = () => {
+      video.currentTime = 0;
+      playVideo();
     };
 
+    const handleTouch = () => {
+      playVideo();
+    };
+
+    video.addEventListener("ended", handleEnded);
     window.addEventListener("touchstart", handleTouch, { once: true });
     window.addEventListener("scroll", handleTouch, { once: true });
 
     return () => {
+      video.removeEventListener("ended", handleEnded);
       window.removeEventListener("touchstart", handleTouch);
       window.removeEventListener("scroll", handleTouch);
     };
