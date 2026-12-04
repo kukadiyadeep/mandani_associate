@@ -293,6 +293,54 @@ function Field({ label, children, hint }) {
 
 const inputCls = "w-full rounded-lg border border-slate-200 px-3.5 py-2.5 text-sm text-slate-700 outline-none transition-colors focus:border-amber-500 bg-white";
 
+function AutoPlayVideo({ src, type = "video/mp4", className, style }) {
+  const videoRef = useRef(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    video.muted = true;
+    video.defaultMuted = true;
+
+    const playVideo = () => {
+      video.play().catch(() => {});
+    };
+
+    playVideo();
+
+    const handleTouch = () => {
+      if (video.paused) {
+        playVideo();
+      }
+    };
+
+    window.addEventListener("touchstart", handleTouch, { once: true });
+    window.addEventListener("scroll", handleTouch, { once: true });
+
+    return () => {
+      window.removeEventListener("touchstart", handleTouch);
+      window.removeEventListener("scroll", handleTouch);
+    };
+  }, [src]);
+
+  return (
+    <video
+      ref={videoRef}
+      autoPlay
+      muted
+      loop
+      playsInline
+      defaultMuted
+      webkit-playsinline="true"
+      className={className}
+      style={style}
+    >
+      <source src={src} type={type} />
+    </video>
+  );
+}
+
 function WelcomeScreen({ onComplete }) {
   useEffect(() => {
     const handleInteraction = () => onComplete();
@@ -323,15 +371,10 @@ function WelcomeScreen({ onComplete }) {
       className="fixed inset-0 z-[1000] bg-[#0B1F3A] flex flex-col items-center justify-center overflow-hidden"
     >
       {/* Background Video */}
-      <video
-        autoPlay
-        muted
-        loop
-        playsInline
+      <AutoPlayVideo
+        src="/welcome video.mov"
         className="absolute inset-0 w-full h-full object-cover pointer-events-none opacity-40"
-      >
-        <source src="/welcome video.mov" type="video/webm" />
-      </video>
+      />
 
       {/* 3D Rotating Logo Container */}
       <div className="relative mb-12" style={{ perspective: "1200px" }}>
@@ -1840,16 +1883,10 @@ function ShipVideoGap() {
     <section className="relative z-50 -mt-[1px] w-full h-[260px] sm:h-[340px] overflow-hidden">
 
       {/* Ship Video */}
-      <video
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="auto"
+      <AutoPlayVideo
+        src="shipvideo1.mp4"
         className="absolute inset-0 w-full h-full object-cover scale-[1.25]"
-      >
-        <source src="shipvideo1.mp4" type="video/mp4" />
-      </video>
+      />
 
       {/* Slight dark overlay */}
       <div className="absolute inset-0 bg-black/10" />
@@ -1889,16 +1926,11 @@ function Hero({ navTo, goHomeAndScroll }) {
   return (
 <section className="relative overflow-hidden min-h-[580px] flex items-center bg-[#0B1F3A] pt-8">
     <div className="absolute inset-0 z-0">
-       <video
-         autoPlay
-         muted
-         loop
-         playsInline
-className="absolute inset-0 w-full h-full object-cover"
-style={{ opacity: 0.4 }}
->
-         <source src="fb.mp4" type="video/mp4" />
-       </video>
+       <AutoPlayVideo
+         src="fb.mp4"
+         className="absolute inset-0 w-full h-full object-cover"
+         style={{ opacity: 0.4 }}
+       />
         <div className="absolute inset-0 bg-gradient-to-r from-[#0B1F3A]/90 via-[#0B1F3A]/70 to-transparent" />
         <div className="absolute inset-0 opacity-[0.05]" style={{
           backgroundImage: "radial-gradient(circle at 1px 1px, white 1px, transparent 0)", backgroundSize: "32px 32px"
