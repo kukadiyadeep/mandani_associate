@@ -302,6 +302,7 @@ function AutoPlayVideo({ src, type = "video/mp4", className, style }) {
 
     video.muted = true;
     video.defaultMuted = true;
+    video.loop = true;
 
     const playVideo = () => {
       if (video.paused || video.ended) {
@@ -324,13 +325,15 @@ function AutoPlayVideo({ src, type = "video/mp4", className, style }) {
     };
 
     video.addEventListener("ended", handleEnded);
-    window.addEventListener("touchstart", handleTouch, { once: true });
-    window.addEventListener("scroll", handleTouch, { once: true });
+    window.addEventListener("touchstart", handleTouch);
+    window.addEventListener("scroll", handleTouch);
+    window.addEventListener("focus", playVideo);
 
     return () => {
       video.removeEventListener("ended", handleEnded);
       window.removeEventListener("touchstart", handleTouch);
       window.removeEventListener("scroll", handleTouch);
+      window.removeEventListener("focus", playVideo);
     };
   }, [src]);
 
@@ -343,6 +346,15 @@ function AutoPlayVideo({ src, type = "video/mp4", className, style }) {
       playsInline
       defaultMuted
       webkit-playsinline="true"
+      onEnded={(e) => {
+        e.currentTarget.currentTime = 0;
+        e.currentTarget.play().catch(() => {});
+      }}
+      onPause={(e) => {
+        if (!document.hidden && e.currentTarget.paused) {
+          e.currentTarget.play().catch(() => {});
+        }
+      }}
       className={className}
       style={style}
     >
