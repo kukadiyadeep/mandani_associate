@@ -485,43 +485,43 @@ export default function App() {
   useEffect(() => {
     const seoData = {
       home: {
-        title: "Best Loan Consultant in Surat | MANDANI ASSOCIATE – Home, Business & Machinery Loans",
+        title: "MANDANI ASSOCIATE | Best Loan Consultant in Surat",
         desc: "MANDANI ASSOCIATE is Surat's leading loan consultancy in Varachha. Compare 30+ banks for Home Loans, Business Loans, Machinery Loans, LAP, CC/OD & Govt. Subsidies with zero extra fees."
       },
       subsidy: {
-        title: "Gujarat MSME & Solar Loan Subsidies in Surat | MANDANI ASSOCIATE",
+        title: "MANDANI ASSOCIATE | Gujarat MSME & Solar Loan Subsidies in Surat",
         desc: "Get expert guidance on Viksit Gujarat Industrial Policy 2026, MSME Machinery Subsidies, PMAY Home Loan Subsidies & Commercial Solar Loans in Surat."
       },
       emi: {
-        title: "Loan EMI Calculator Surat | Check Monthly EMI & Amortization | MANDANI ASSOCIATE",
+        title: "MANDANI ASSOCIATE | Loan EMI Calculator Surat",
         desc: "Free interactive Loan EMI Calculator for Surat residents. Calculate monthly EMI, total interest, and month-by-month repayment schedule instantly."
       },
       eligibility: {
-        title: "Check Loan Eligibility Surat | Free Assessment | MANDANI ASSOCIATE",
+        title: "MANDANI ASSOCIATE | Check Loan Eligibility Surat",
         desc: "Check your home, business, or machinery loan eligibility in Surat instantly based on your income and existing obligations."
       },
       apply: {
-        title: "Apply for Loan Online Surat | Fast Approval | MANDANI ASSOCIATE",
+        title: "MANDANI ASSOCIATE | Apply for Loan Online Surat",
         desc: "Submit your online loan application in Surat. Upload documents securely and get fast bank sanction assistance."
       },
       about: {
-        title: "About Mandani Associate | Trusted Financial Consultancy Varachha Surat",
+        title: "MANDANI ASSOCIATE | About Us - Trusted Financial Consultancy Surat",
         desc: "Mandani Associate is Surat's premier loan consultancy firm with 10+ years experience and 5,000+ satisfied clients across Gujarat."
       },
       documents: {
-        title: "Required Loan Documents Checklist Surat | MANDANI ASSOCIATE",
+        title: "MANDANI ASSOCIATE | Required Loan Documents Checklist Surat",
         desc: "Complete required document checklist for Home Loans, Machinery Loans, LAP, and Working Capital CC/OD in Surat."
       },
       cibil: {
-        title: "Free CIBIL Score Check & Guidance Surat | MANDANI ASSOCIATE",
+        title: "MANDANI ASSOCIATE | Free CIBIL Score Check & Guidance Surat",
         desc: "Check your CIBIL score for free and get expert advice on improving your credit rating for fast loan approvals in Surat."
       },
       track: {
-        title: "Track Loan Application Status | MANDANI ASSOCIATE",
+        title: "MANDANI ASSOCIATE | Track Loan Application Status",
         desc: "Track your loan application progress in real-time with MANDANI ASSOCIATE."
       },
       legal: {
-        title: "Legal Terms & Privacy Policy | MANDANI ASSOCIATE Surat",
+        title: "MANDANI ASSOCIATE | Legal Terms & Privacy Policy Surat",
         desc: "Privacy Policy, Terms & Conditions, and Disclaimer for MANDANI ASSOCIATE Surat."
       }
     };
@@ -2930,11 +2930,21 @@ function ContactSection() {
 
       if (error) {
         console.error("Supabase error:", error);
-        alert("Submission failed: " + error.message);
-        return;
       }
 
-      alert("Your request has been submitted successfully!");
+      // Direct WhatsApp Message Redirect
+      const whatsappMessage = `*New Loan Enquiry - MANDANI ASSOCIATE*%0A%0A` +
+        `*Name:* ${encodeURIComponent(formData.fullName.trim())}%0A` +
+        `*Phone:* ${encodeURIComponent(formData.phone.trim())}%0A` +
+        `*Email:* ${encodeURIComponent(formData.email.trim())}%0A` +
+        `*City:* ${encodeURIComponent(formData.city)}%0A` +
+        `*Loan Type:* ${encodeURIComponent(formData.loanType)}%0A` +
+        `*Message:* ${encodeURIComponent(formData.message.trim() || "N/A")}`;
+
+      const whatsappUrl = `https://wa.me/916352243073?text=${whatsappMessage}`;
+
+      // Open WhatsApp Directly
+      window.open(whatsappUrl, "_blank");
 
       setFormData({
         fullName: "",
